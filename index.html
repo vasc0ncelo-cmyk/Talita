@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <div class="bg-atmosphere" aria-hidden="true">
@@ -33,7 +33,7 @@
 
   <main>
     <section id="inicio" class="hero section">
-      <div class="hero-content reveal">
+      <div class="hero-content reveal is-visible">
         <p class="intro-tag">Uma pequena surpresa para você…</p>
 
         <div class="hero-heart-wrapper" aria-hidden="true">
@@ -96,16 +96,16 @@
       </div>
     </section>
 
-    <div class="section-divider reveal" aria-hidden="true">
+    <div class="section-divider reveal is-visible" aria-hidden="true">
       <span class="div-line"></span>
       <span class="neon-infinity">∞</span>
       <span class="div-line"></span>
     </div>
 
     <section id="sobre-nos" class="letter-section section">
-      <h2 class="section-title reveal">Sobre nós <span class="title-heart">♡</span></h2>
+      <h2 class="section-title reveal is-visible">Sobre nós <span class="title-heart">♡</span></h2>
 
-      <article class="love-letter-card reveal">
+      <article class="love-letter-card reveal is-visible">
         <div class="letter-heart-seal" aria-hidden="true">❤</div>
         <div class="letter-body" id="love-letter-text">
           <p>
@@ -117,4 +117,153 @@
           <p>
             Eu não preciso de momentos perfeitos, só quero continuar construindo momentos especiais ao seu lado.
           </p>
-          <p class="
+          <p class="letter-closing">
+            Obrigado por ser você. Eu te amo! ♡
+          </p>
+        </div>
+        <div class="letter-rose" aria-hidden="true">🌹</div>
+      </article>
+    </section>
+
+    <section id="musica" class="music-section section reveal is-visible">
+      <div class="music-player" role="region" aria-label="Player de música romântica">
+        <div class="music-notes-float" id="music-notes" aria-hidden="true"></div>
+
+        <div class="music-icon-box" id="music-icon-box">
+          <svg viewBox="0 0 24 24" class="music-note-svg" aria-hidden="true">
+            <path d="M9 18V5l12-2v13M9 18c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3zm12-2c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="music-info">
+          <p class="music-title" id="track-title">Foi assim</p>
+          <p class="music-artist" id="track-artist">Sotam — Pra você, Talita ♡</p>
+          <p class="music-hint" id="music-hint">Toque em play para ouvir</p>
+
+          <div class="progress-wrapper">
+            <input type="range" id="progress-bar" class="progress-bar" min="0" max="100" value="0" aria-label="Progresso da música" />
+            <div class="time-row">
+              <span id="current-time">00:00</span>
+              <span id="duration-time">00:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-controls">
+          <button id="play-pause-btn" class="play-btn" type="button" aria-label="Reproduzir ou pausar música">
+            <span id="play-icon">▶</span>
+          </button>
+
+          <div class="volume-control">
+            <button id="mute-btn" class="mute-btn" type="button" aria-label="Ativar ou silenciar áudio">🔊</button>
+            <input type="range" id="volume-bar" class="volume-bar" min="0" max="1" step="0.05" value="0.8" aria-label="Controle de volume" />
+          </div>
+        </div>
+
+        <audio id="bg-audio" preload="metadata" playsinline>
+          <source src="assets/audio/musica.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </section>
+
+    <section id="momentos" class="gallery-section section">
+      <div class="section-divider reveal is-visible" aria-hidden="true">
+        <span class="div-line"></span>
+        <span class="mini-heart">♡</span>
+        <h2 class="section-title inline-title">Nossos momentos</h2>
+        <span class="mini-heart">♡</span>
+        <span class="div-line"></span>
+      </div>
+
+      <p class="section-caption reveal is-visible">Toque em uma foto para destacar o brilho ✨</p>
+
+      <div class="polaroid-grid">
+        <figure class="polaroid tilt-left reveal is-visible" tabindex="0">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="polaroid-frame">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80" alt="Momento romântico 1" loading="lazy" />
+          </div>
+          <figcaption>Meu lugar favorito ♡</figcaption>
+        </figure>
+
+        <figure class="polaroid tilt-center reveal is-visible" tabindex="0">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="polaroid-frame">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" alt="Momento romântico 2" loading="lazy" />
+          </div>
+          <figcaption>Você e eu ✨</figcaption>
+        </figure>
+
+        <figure class="polaroid tilt-right reveal is-visible" tabindex="0">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="polaroid-frame">
+            <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=600&q=80" alt="Momento romântico 3" loading="lazy" />
+          </div>
+          <figcaption>Pra sempre nós dois ♡</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="especial" class="cards-section section">
+      <h2 class="section-title reveal is-visible">O que você significa <span class="title-heart">♡</span></h2>
+
+      <div class="special-cards-grid">
+        <div class="special-card reveal is-visible">
+          <span class="card-icon">💖</span>
+          <h3>100% amor</h3>
+        </div>
+        <div class="special-card reveal is-visible">
+          <span class="card-icon">👑</span>
+          <h3>Você é especial</h3>
+        </div>
+        <div class="special-card reveal is-visible">
+          <span class="card-icon">✨</span>
+          <h3>Meu sorriso favorito</h3>
+        </div>
+        <div class="special-card reveal is-visible">
+          <span class="card-icon">∞</span>
+          <h3>Para sempre juntos</h3>
+        </div>
+      </div>
+
+      <div id="relationship-counter" class="relationship-counter reveal is-visible" hidden>
+        <p class="counter-label">Construindo lembranças há:</p>
+        <div class="counter-values">
+          <div><strong id="cnt-days">0</strong><span>dias</span></div>
+          <div><strong id="cnt-hours">0</strong><span>horas</span></div>
+          <div><strong id="cnt-minutes">0</strong><span>min</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="final" class="final-section section">
+      <div class="section-divider reveal is-visible" aria-hidden="true">
+        <span class="div-line"></span>
+        <span class="neon-infinity large-infinity">∞</span>
+        <span class="div-line"></span>
+      </div>
+
+      <div class="final-message reveal is-visible">
+        <p>Talita, se eu pudesse escolher novamente, ainda escolheria você.</p>
+        <p>Quero continuar vivendo momentos, criando lembranças, compartilhando sorrisos e descobrindo todos os dias novos motivos para te amar.</p>
+        <p>Você é muito especial para mim.</p>
+        <p class="final-signature">Eu te amo, Talita! ♡</p>
+      </div>
+
+      <button id="forever-btn" class="forever-btn reveal is-visible" type="button">
+        ♡ Para sempre, nós dois ♡
+      </button>
+
+      <div class="bottom-roses" aria-hidden="true">
+        <span>🌹</span><span>🌹</span><span>🌹</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Feito com amor especialmente para Talita ♡</p>
+  </footer>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>

@@ -1,10 +1,3 @@
-/* =========================================================
-   PROJETO ROMÂNTICO: TALITA ♡
-   JavaScript puro | Otimizado para Safari iOS & GitHub Pages
-   ========================================================= */
-
-// OPCIONAL: Coloque a data de início no formato "AAAA-MM-DD" para ativar o contador
-// Exemplo: const RELATIONSHIP_START_DATE = "2026-06-12";
 const RELATIONSHIP_START_DATE = "";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -17,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initOptionalCounter();
 });
 
-/* ---------- 1. Animações de Entrada (Intersection Observer) ---------- */
 function initScrollReveal() {
   const elements = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
@@ -40,7 +32,6 @@ function initScrollReveal() {
   elements.forEach((el) => observer.observe(el));
 }
 
-/* ---------- 2. Elementos Flutuantes (Leves e Naturais) ---------- */
 function initFloatingElements() {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (prefersReduced) return;
@@ -58,7 +49,6 @@ function initFloatingElements() {
     { char: "✨", color: "#ffd6eb" }
   ];
 
-  // Quantidade equilibrada para não pesar a bateria no iPhone
   const totalItems = window.innerWidth < 600 ? 18 : 26;
 
   for (let i = 0; i < totalItems; i++) {
@@ -80,7 +70,6 @@ function initFloatingElements() {
   }
 }
 
-/* ---------- 3. Parallax suave nas nuvens ao rolar ---------- */
 function initParallaxClouds() {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (prefersReduced) return;
@@ -107,7 +96,6 @@ function initParallaxClouds() {
   );
 }
 
-/* ---------- 4. Player Musical (Compatível com Safari iOS) ---------- */
 function initMusicPlayer() {
   const audio = document.getElementById("bg-audio");
   const playBtn = document.getElementById("play-pause-btn");
@@ -196,7 +184,6 @@ function initMusicPlayer() {
   });
 }
 
-/* ---------- 5. Efeito de Brilho nas Polaroids ao Tocar ---------- */
 function initPolaroidGlow() {
   const cards = document.querySelectorAll(".polaroid");
   cards.forEach((card) => {
@@ -207,13 +194,12 @@ function initPolaroidGlow() {
   });
 }
 
-/* ---------- 6. Explosão de Corações no Botão Final ---------- */
 function initForeverButton() {
   const btn = document.getElementById("forever-btn");
   const burstLayer = document.getElementById("burst-layer");
   if (!btn || !burstLayer) return;
 
-  btn.addEventListener("click", (e) => {
+  btn.addEventListener("click", () => {
     const rect = btn.getBoundingClientRect();
     const originX = rect.left + rect.width / 2;
     const originY = rect.top + rect.height / 2;
@@ -240,7 +226,6 @@ function initForeverButton() {
   });
 }
 
-/* ---------- 7. Contador Opcional (se data for configurada) ---------- */
 function initOptionalCounter() {
   if (!RELATIONSHIP_START_DATE) return;
   const start = new Date(`${RELATIONSHIP_START_DATE}T00:00:00`);

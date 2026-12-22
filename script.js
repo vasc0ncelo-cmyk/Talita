@@ -12,24 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function initScrollReveal() {
   const elements = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) {
-    elements.forEach((el) => el.classList.add("is-visible"));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
-  );
-
-  elements.forEach((el) => observer.observe(el));
+  elements.forEach((el) => el.classList.add("is-visible"));
 }
 
 function initFloatingElements() {
@@ -139,7 +122,7 @@ function initMusicPlayer() {
         iconBox.classList.add("is-playing");
         if (!notesInterval) notesInterval = setInterval(spawnNote, 650);
       } catch (err) {
-        hintEl.textContent = "Adicione o arquivo assets/audio/musica.mp3";
+        hintEl.textContent = "Erro ao tocar assets/audio/musica.mp3";
       }
     } else {
       audio.pause();
@@ -149,6 +132,10 @@ function initMusicPlayer() {
       clearInterval(notesInterval);
       notesInterval = null;
     }
+  });
+
+  audio.addEventListener("error", () => {
+    hintEl.textContent = "Áudio não encontrado em assets/audio/musica.mp3";
   });
 
   audio.addEventListener("loadedmetadata", () => {
